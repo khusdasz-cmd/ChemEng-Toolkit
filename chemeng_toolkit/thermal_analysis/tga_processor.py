@@ -18,6 +18,7 @@ from chemeng_toolkit.utils.plot_helpers import (
     SAMPLE_LABELS,
     setup_plot_style,
     downsample_data,
+    save_or_show,
 )
 
 
@@ -40,10 +41,10 @@ class TGAProcessor:
 
     def __init__(
         self,
-        samples=None,
-        sheet_name="Merged 1",
-        data_start_row=3,
-        column_map=None,
+        samples: dict | None = None,
+        sheet_name: str = "Merged 1",
+        data_start_row: int = 3,
+        column_map: dict | None = None,
     ):
         self.samples = samples or {}
         self.sheet_name = sheet_name
@@ -54,13 +55,13 @@ class TGAProcessor:
             "weight": 3,
             "dtg": 4,
         }
-        self.data = {}  # {label: {"temp": ndarray, "weight": ndarray, ...}}
+        self.data: dict = {}
 
     # ----------------------------------------------------------------
     # Data loading
     # ----------------------------------------------------------------
 
-    def load_from_xls(self, filepath):
+    def load_from_xls(self, filepath: str | Path) -> dict | None:
         """Load a single TGA .xls file and return a data dict.
 
         Reads data row by row (rows 3+), parsing temperature, weight, and
@@ -122,7 +123,7 @@ class TGAProcessor:
 
         return data
 
-    def load_batch(self, folder_map):
+    def load_batch(self, folder_map: list) -> dict:
         """Load TGA data from multiple subfolders.
 
         Parameters
@@ -161,13 +162,13 @@ class TGAProcessor:
     # Analysis
     # ----------------------------------------------------------------
 
-    def smooth(self, x, window=51):
+    def smooth(self, x: np.ndarray, window: int = 51) -> np.ndarray:
         """Apply moving average smoothing."""
         if len(x) < window:
             window = len(x) // 2 * 2 + 1
         return uniform_filter1d(x, size=window)
 
-    def find_peaks(self, temp, dtg):
+    def find_peaks(self, temp: np.ndarray, dtg: np.ndarray) -> list[dict]:
         """Find all significant DTG peaks.
 
         Parameters
@@ -210,7 +211,8 @@ class TGAProcessor:
         result.sort(key=lambda x: x["t_peak"])
         return result
 
-    def find_decomposition_stages(self, temp, weight, dtg):
+    def find_decomposition_stages(self, temp: np.ndarray, weight: np.ndarray,
+                                   dtg: np.ndarray) -> tuple[list, dict]:
         """Identify decomposition stages and compute characteristic parameters.
 
         Parameters
@@ -325,7 +327,7 @@ class TGAProcessor:
         }
         return stages, summary
 
-    def summary_table(self, print_table=True):
+    def summary_table(self, print_table: bool = True) -> dict:
         """Print or return TGA feature parameter summary for all samples.
 
         Parameters
@@ -388,7 +390,8 @@ class TGAProcessor:
     # Plotting
     # ----------------------------------------------------------------
 
-    def plot_tg(self, output_path=None, show=True):
+    def plot_tg(self, output_path: str | Path | None = None,
+                show: bool = True) -> None:
         """Plot TG curves for all loaded samples.
 
         Parameters
@@ -415,9 +418,10 @@ class TGAProcessor:
         ax.grid(True, linestyle=":", alpha=0.3, linewidth=0.5)
 
         fig.tight_layout()
-        self._save_or_show(fig, output_path, show)
+        save_or_show(fig, output_path, show)
 
-    def plot_dtg(self, output_path=None, show=True):
+    def plot_dtg(self, output_path: str | Path | None = None,
+                 show: bool = True) -> None:
         """Plot DTG curves for all loaded samples."""
         setup_plot_style()
         fig, ax = plt.subplots(figsize=(8, 5.5))
@@ -436,9 +440,11 @@ class TGAProcessor:
         ax.grid(True, linestyle=":", alpha=0.3, linewidth=0.5)
 
         fig.tight_layout()
-        self._save_or_show(fig, output_path, show)
+        save_or_show(fig, output_path, show)
 
-    def plot_dual_axis(self, label, output_path=None, show=True):
+    def plot_dual_axis(self, label: str,
+                       output_path: str | Path | None = None,
+                       show: bool = True) -> None:
         """Plot dual-axis TGA+DTG for a single sample with peak annotations.
 
         Parameters
@@ -567,9 +573,10 @@ class TGAProcessor:
         ax2.spines["top"].set_visible(False)
 
         fig.tight_layout()
-        self._save_or_show(fig, output_path, show)
+        save_or_show(fig, output_path, show)
 
-    def plot_overlay(self, output_path=None, show=True):
+    def plot_overlay(self, output_path: str | Path | None = None,
+                     show: bool = True) -> None:
         """Overlay TGA and DTG curves for all samples on a dual-axis plot."""
         setup_plot_style()
         fig, ax1 = plt.subplots(figsize=(9, 6))
@@ -607,20 +614,9 @@ class TGAProcessor:
         ax2.spines["top"].set_visible(False)
 
         fig.tight_layout()
-        self._save_or_show(fig, output_path, show)
+        save_or_show(fig, output_path, show)
 
     # ----------------------------------------------------------------
     # Internal
     # ----------------------------------------------------------------
 
-    @staticmethod
-    def _save_or_show(fig, output_path, show):
-        """Save figure and/or display it."""
-        if output_path:
-            output_path = Path(output_path)
-            output_path.parent.mkdir(parents=True, exist_ok=True)
-            fig.savefig(output_path, dpi=300, bbox_inches="tight")
-            print(f"  Saved: {output_path}")
-        if show:
-            plt.show()
-        plt.close(fig)

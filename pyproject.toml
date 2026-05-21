@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [project.urls]
-Source = "https://github.com/khusdasz/ChemEng-Toolkit"
+Source = "https://github.com/khusdasz-cmd/ChemEng-Toolkit"
 
 [tool.setuptools.packages.find]
 include = ["chemeng_toolkit*"]

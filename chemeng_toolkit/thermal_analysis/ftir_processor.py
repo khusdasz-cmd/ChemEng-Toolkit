@@ -10,23 +10,10 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 from chemeng_toolkit.utils.plot_helpers import (
+    FTIR_PEAKS,
     setup_plot_style,
+    save_or_show,
 )
-
-
-# Standard FT-IR peak assignments: (wavenumber, label)
-FTIR_PEAKS = [
-    (3400, "O-H"),
-    (2947, "C-H"),
-    (1682, "C=O"),
-    (1600, "Aromatic ring"),
-    (1512, "Aromatic ring"),
-    (1404, "C-H/OCH3"),
-    (1327, "S ring"),
-    (1265, "G ring"),
-    (1126, "S-H"),
-    (1034, "C-O"),
-]
 
 
 class FTIRProcessor:
@@ -41,7 +28,8 @@ class FTIRProcessor:
         Base directory for data files.
     """
 
-    def __init__(self, files=None, data_dir=None):
+    def __init__(self, files: list | None = None,
+                 data_dir: str | Path | None = None):
         self.files = files or []
         self.data_dir = Path(data_dir) if data_dir else None
         self.data = []  # list of (label, (wn, abs), color)
@@ -50,7 +38,7 @@ class FTIRProcessor:
     # Data loading
     # ----------------------------------------------------------------
 
-    def load_csv(self, filepath):
+    def load_csv(self, filepath: str | Path) -> tuple[np.ndarray, np.ndarray]:
         """Load a single FT-IR CSV file.
 
         Expects two columns: wavenumber, absorbance (no header).
@@ -69,7 +57,7 @@ class FTIRProcessor:
         df = pd.read_csv(filepath, header=None, names=["wn", "abs"])
         return df["wn"].values.astype(float), df["abs"].values.astype(float)
 
-    def load_batch(self, file_list=None):
+    def load_batch(self, file_list: list | None = None) -> list:
         """Load all FT-IR files configured for this processor.
 
         Parameters
@@ -112,8 +100,10 @@ class FTIRProcessor:
     # Plotting
     # ----------------------------------------------------------------
 
-    def plot_stacked(self, normalize=False, offset_step=None,
-                     title=None, output_path=None, show=True):
+    def plot_stacked(self, normalize: bool = False, offset_step: float | None = None,
+                     title: str | None = None,
+                     output_path: str | Path | None = None,
+                     show: bool = True) -> None:
         """Plot FT-IR spectra with vertical offset stacking.
 
         Each spectrum is vertically offset for clear visual comparison.
@@ -191,9 +181,11 @@ class FTIRProcessor:
         ax.grid(False, axis="y")
 
         fig.tight_layout()
-        self._save_or_show(fig, output_path, show)
+        save_or_show(fig, output_path, show)
 
-    def plot_individual(self, normalize=False, output_path=None, show=True):
+    def plot_individual(self, normalize: bool = False,
+                        output_path: str | Path | None = None,
+                        show: bool = True) -> None:
         """Plot individual spectra in separate subplots."""
         n = len(self.data)
         if n == 0:
@@ -218,19 +210,9 @@ class FTIRProcessor:
 
         axes[-1].set_xlabel(r"Wavenumber (cm$^{-1}$)")
         fig.tight_layout()
-        self._save_or_show(fig, output_path, show)
+        save_or_show(fig, output_path, show)
 
     # ----------------------------------------------------------------
     # Internal
     # ----------------------------------------------------------------
 
-    @staticmethod
-    def _save_or_show(fig, output_path, show):
-        if output_path:
-            output_path = Path(output_path)
-            output_path.parent.mkdir(parents=True, exist_ok=True)
-            fig.savefig(output_path, dpi=300, bbox_inches="tight")
-            print(f"  Saved: {output_path}")
-        if show:
-            plt.show()
-        plt.close(fig)

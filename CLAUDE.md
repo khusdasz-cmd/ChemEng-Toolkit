@@ -94,7 +94,7 @@ ChemEng-Toolkit/
 ## Git Workflow
 
 - **Remote**: `origin` → https://github.com/khusdasz-cmd/ChemEng-Toolkit.git
-- **Branch**: work on feature branches, merge to main
+- **Branch**: work on feature branches, merge to master
 - **Commit style**: Concise English, present tense ("Add X", "Fix Y", "Refactor Z")
 - **Avoid**: Force push to main, --no-verify hooks
 
@@ -119,5 +119,5 @@ jupyter nbconvert --execute examples/tga_example.ipynb --to notebook --output tg
 python -c "from chemeng_toolkit.thermal_analysis import TGAProcessor, FTIRProcessor; print('OK')"
 
 # Git push
-git push origin main
+git push origin master
 ```

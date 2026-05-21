@@ -5,6 +5,13 @@ from .plot_helpers import (
     SAMPLE_LABELS,
     setup_plot_style,
     downsample_data,
+    save_or_show,
 )
 
-__all__ = ["COLORS", "SAMPLE_LABELS", "setup_plot_style", "downsample_data"]
+__all__ = [
+    "COLORS",
+    "SAMPLE_LABELS",
+    "setup_plot_style",
+    "downsample_data",
+    "save_or_show",
+]

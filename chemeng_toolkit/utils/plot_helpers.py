@@ -1,5 +1,7 @@
 """Shared plotting utilities and color schemes for ChemEng-Toolkit."""
 
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -79,3 +81,25 @@ def downsample_data(temp, data, target_pts=2000):
     t_grid = np.linspace(t_min, t_max, target_pts)
     data_interp = np.interp(t_grid, temp, data)
     return t_grid, data_interp
+
+
+def save_or_show(fig, output_path=None, show=True):
+    """Save figure to path and/or display it.
+
+    Parameters
+    ----------
+    fig : matplotlib.figure.Figure
+        Figure to save/display.
+    output_path : str or Path, optional
+        If provided, save the figure to this path.
+    show : bool
+        Whether to display the plot.
+    """
+    if output_path:
+        output_path = Path(output_path)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(output_path, dpi=300, bbox_inches="tight")
+        print(f"  Saved: {output_path}")
+    if show:
+        plt.show()
+    plt.close(fig)

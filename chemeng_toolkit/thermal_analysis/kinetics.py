@@ -12,6 +12,8 @@ Reaction models available:
     - P2-P4: Power law models
 """
 
+from __future__ import annotations
+
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import linregress
@@ -57,8 +59,12 @@ REACTION_MODELS = [
 # ---------------------------------------------------------------------------
 
 
-def coats_redfern(temp, weight, t_range=(150, 550), alpha_range=(0.05, 0.90),
-                  heating_rate=BETA):
+def coats_redfern(
+    temp: np.ndarray, weight: np.ndarray,
+    t_range: tuple[float, float] = (150, 550),
+    alpha_range: tuple[float, float] = (0.05, 0.90),
+    heating_rate: float = BETA,
+) -> list[dict] | None:
     """Perform Coats-Redfern kinetic analysis on a single sample.
 
     Parameters
@@ -135,7 +141,11 @@ def coats_redfern(temp, weight, t_range=(150, 550), alpha_range=(0.05, 0.90),
     return results
 
 
-def run_coats_redfern_batch(data_dict, t_range=(150, 550), alpha_range=(0.05, 0.90)):
+def run_coats_redfern_batch(
+    data_dict: dict,
+    t_range: tuple[float, float] = (150, 550),
+    alpha_range: tuple[float, float] = (0.05, 0.90),
+) -> tuple[dict, dict]:
     """Run Coats-Redfern analysis on multiple samples.
 
     Parameters
@@ -209,8 +219,12 @@ def run_coats_redfern_batch(data_dict, t_range=(150, 550), alpha_range=(0.05, 0.
 # ---------------------------------------------------------------------------
 
 
-def segmented_coats_redfern(temp, weight, alpha_values=None, half_window=0.05,
-                            t_range=(200, 500)):
+def segmented_coats_redfern(
+    temp: np.ndarray, weight: np.ndarray,
+    alpha_values: list[float] | None = None,
+    half_window: float = 0.05,
+    t_range: tuple[float, float] = (200, 500),
+) -> list[dict]:
     """Calculate alpha-dependent activation energy using segmented F1 model.
 
     Useful for constructing Ea vs. alpha plots to study reaction mechanisms.
@@ -281,8 +295,12 @@ def segmented_coats_redfern(temp, weight, alpha_values=None, half_window=0.05,
     return results
 
 
-def run_segmented_batch(data_dict, alpha_values=None, half_window=0.05,
-                        t_range=(200, 500)):
+def run_segmented_batch(
+    data_dict: dict,
+    alpha_values: list[float] | None = None,
+    half_window: float = 0.05,
+    t_range: tuple[float, float] = (200, 500),
+) -> dict:
     """Run segmented Coats-Redfern on multiple samples and print results table.
 
     Parameters
@@ -348,7 +366,11 @@ def run_segmented_batch(data_dict, alpha_values=None, half_window=0.05,
 # ---------------------------------------------------------------------------
 
 
-def plot_ea_vs_alpha(ea_data, labels=None, output_path=None, show=True):
+def plot_ea_vs_alpha(
+    ea_data: dict, labels: list[str] | None = None,
+    output_path: str | Path | None = None,
+    show: bool = True,
+) -> None:
     """Plot activation energy vs. conversion rate (Ea vs. alpha).
 
     Parameters

@@ -5,6 +5,8 @@ fractionated samples, TG/DTG plotting, decomposition stage analysis,
 and feature parameter extraction (T_5%, T_10%, T_max, residue).
 """
 
+from __future__ import annotations
+
 from pathlib import Path
 from glob import glob
 import numpy as np

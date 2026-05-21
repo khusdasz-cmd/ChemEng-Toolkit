@@ -4,6 +4,8 @@ Supports loading CSV-format FT-IR data, batch processing of fractionated
 samples, and stacked spectral plotting with peak annotation.
 """
 
+from __future__ import annotations
+
 from pathlib import Path
 import numpy as np
 import pandas as pd

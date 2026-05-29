@@ -161,7 +161,7 @@ class FTIRProcessor:
         ax.invert_xaxis()
 
         # Peak labels at top
-        y_min, y_max = 0, y_span + offset_step * 0.15
+        y_max = y_span + offset_step * 0.15
         ax.set_ylim(0, y_max)
         label_y = y_max - (y_max - 0) * 0.04
         for pos, label_text in FTIR_PEAKS:

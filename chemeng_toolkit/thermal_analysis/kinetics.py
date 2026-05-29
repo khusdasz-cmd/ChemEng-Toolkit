@@ -18,7 +18,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import linregress
 
-from chemeng_toolkit.utils.plot_helpers import COLORS, SAMPLE_LABELS, setup_plot_style
+from pathlib import Path
+from chemeng_toolkit.utils.plot_helpers import COLORS, setup_plot_style
 
 R = 8.314  # Universal gas constant, J/(mol.K)
 

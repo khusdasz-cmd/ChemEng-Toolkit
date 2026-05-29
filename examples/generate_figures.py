@@ -1,9 +1,6 @@
 """Generate example figures for ChemEng-Toolkit GitHub homepage."""
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-
-import sys, os
+import sys
+import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from chemeng_toolkit.thermal_analysis import (

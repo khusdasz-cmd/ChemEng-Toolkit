@@ -1,5 +1,7 @@
 # ChemEng-Toolkit
 
+[![CI](https://github.com/khusdasz-cmd/ChemEng-Toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/khusdasz-cmd/ChemEng-Toolkit/actions/workflows/ci.yml)
+
 **Python toolkit for chemical engineering data analysis** — TGA/DSC processing, FT-IR spectroscopy, pyrolysis kinetics, and distillation column design.
 
 Built by a chemical engineering student for undergraduate research and coursework projects.

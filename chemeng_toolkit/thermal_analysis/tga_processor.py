@@ -17,7 +17,6 @@ from scipy.signal import find_peaks
 
 from chemeng_toolkit.utils.plot_helpers import (
     COLORS,
-    SAMPLE_LABELS,
     setup_plot_style,
     downsample_data,
     save_or_show,
@@ -134,13 +133,6 @@ class TGAProcessor:
             List of (folder_name, sample_label) pairs.
             Example: [("gt_100k", ">100k"), ("100k-20k", "100k-20k"), ...]
         """
-        base_dir = None
-        if self.samples:
-            # Use first sample's parent as base for relative folder_map paths
-            first_path = Path(list(self.samples.values())[0])
-            if not first_path.is_absolute():
-                base_dir = Path.cwd()
-
         for folder, label in folder_map:
             if self.samples and label in self.samples:
                 path = Path(self.samples[label])
